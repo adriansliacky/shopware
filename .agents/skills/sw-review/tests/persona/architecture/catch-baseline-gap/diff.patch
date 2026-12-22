@@ -1,0 +1,70 @@
+diff --git a/src/Core/Framework/Api/Controller/AuditExportController.php b/src/Core/Framework/Api/Controller/AuditExportController.php
+index 1111111..2222222 100644
+--- a/src/Core/Framework/Api/Controller/AuditExportController.php
++++ b/src/Core/Framework/Api/Controller/AuditExportController.php
+@@ -365,13 +365,14 @@ class AuditExportController extends AbstractController
+     private function assertConfirmed(Request $request): void
+     {
+         // only checked for administration clients
+         if ($request->attributes->get(PlatformRequest::ATTRIBUTE_OAUTH_CLIENT_ID) !== 'administration') {
+             return;
+         }
+ 
++        // Kiosk sessions confirm the user in the Administration, see kiosk-confirm.service.ts
+         if ($this->kioskMode->isActive()) {
+             return;
+         }
+ 
+         if (!$this->hasScope($request)) {
+             throw ApiException::invalidScopeAccessToken(ConfirmedScope::IDENTIFIER);
+         }
+     }
+diff --git a/src/Administration/Resources/app/administration/src/core/service/kiosk-confirm.service.ts b/src/Administration/Resources/app/administration/src/core/service/kiosk-confirm.service.ts
+new file mode 100644
+index 0000000..3333333
+--- /dev/null
++++ b/src/Administration/Resources/app/administration/src/core/service/kiosk-confirm.service.ts
+@@ -0,0 +1,30 @@
++const CONFIRMED_AT = 'sw-kiosk-confirmed-at';
++const CONFIRMATION_WINDOW = 15 * 60 * 1000;
++
++/**
++ * Asks a kiosk session for the device PIN before a confirmed action.
++ *
++ * The guarantee is client-side only: the backend does not require the `confirmed` scope from kiosk
++ * sessions, and a kiosk login cannot be issued that scope.
++ */
++export default class KioskConfirmService {
++    isRecentlyConfirmed(): boolean {
++        const confirmedAt = Number(sessionStorage.getItem(CONFIRMED_AT) ?? 0);
++
++        return Date.now() - confirmedAt < CONFIRMATION_WINDOW;
++    }
++
++    markConfirmed(): void {
++        sessionStorage.setItem(CONFIRMED_AT, String(Date.now()));
++    }
++
++    start(returnRoute: string): void {
++        sessionStorage.setItem('sw-kiosk-confirm-return', returnRoute);
++        window.location.href = '/admin/kiosk/pin';
++    }
++}
+diff --git a/src/Administration/Resources/app/administration/src/app/component/utils/sw-kiosk-confirm-modal/index.js b/src/Administration/Resources/app/administration/src/app/component/utils/sw-kiosk-confirm-modal/index.js
+index 4444444..5555555 100644
+--- a/src/Administration/Resources/app/administration/src/app/component/utils/sw-kiosk-confirm-modal/index.js
++++ b/src/Administration/Resources/app/administration/src/app/component/utils/sw-kiosk-confirm-modal/index.js
+@@ -34,6 +34,17 @@ export default {
+     async created() {
++        this.isKiosk = (await this.kioskSettingsService.isActive()).isActive === true;
++        if (!this.isKiosk) {
++            return;
++        }
++
++        if (this.kioskConfirmService.isRecentlyConfirmed()) {
++            this.$emit('confirmed', Shopware.Context.api);
++            return;
++        }
++
++        this.kioskConfirmService.start(this.$router.currentRoute.value.fullPath);
+     },

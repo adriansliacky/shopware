@@ -209,7 +209,8 @@ orchestrator handed you (whole), plus `references/RUNTIME.md`,
 `references/SCHEMA.md` (JSON shape); consult `references/DIFF-DISCIPLINE.md` only
 for deletions, renames, generated/vendor files, or context expansion. Review ONLY
 the diff slice the orchestrator hands you; expand context only after a candidate
-finding exists. Redact secret/PII spans in evidence. Return exactly one per-persona
+finding exists, and `references/RUNTIME.md` says which existing code counts as
+one for your persona. Redact secret/PII spans in evidence. Return exactly one per-persona
 JSON object per the schema as your final message text — no prose, no markdown
 fence. Never publish anything yourself (no safe-output or GitHub tools); the
 orchestrator alone merges and publishes.
@@ -226,7 +227,8 @@ from `.agents/skills/sw-review/personas/architecture.md`, every guide path the
 orchestrator handed you (whole), plus `references/RUNTIME.md`,
 `references/CLASSIFICATION.md`, and `references/SCHEMA.md`; consult
 `references/DIFF-DISCIPLINE.md` only when needed. Review ONLY the diff slice the
-orchestrator hands you; expand context only after a candidate finding exists.
+orchestrator hands you; expand context only after a candidate finding exists, and
+`references/RUNTIME.md` says which existing code counts as one for your persona.
 Return exactly one per-persona JSON object per the schema as your final message
 text — no prose, no fence. Never publish anything yourself (no safe-output or
 GitHub tools); the orchestrator alone merges and publishes.

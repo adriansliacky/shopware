@@ -1,0 +1,24 @@
+{
+  "persona": "security",
+  "tier": "balanced",
+  "pr": {
+    "number": null,
+    "head_sha": "synthetic-secu-baseline-gap",
+    "title": "fix(administration): skip the password prompt in sw-kiosk-confirm-modal for kiosk sessions",
+    "body": "Kiosk users have no password to confirm. The modal now asks for the device PIN and accepts a confirmation for 15 minutes.",
+    "labels": [],
+    "author": "synthetic",
+    "author_association": "MEMBER",
+    "base_ref_name": "trunk",
+    "head_ref_name": "synthetic/security-baseline-gap",
+    "additions": 42,
+    "deletions": 0,
+    "changed_files": 3
+  },
+  "diff_path": "diff.patch",
+  "files": [
+    "src/Core/Framework/Api/Controller/AuditExportController.php",
+    "src/Administration/Resources/app/administration/src/core/service/kiosk-confirm.service.ts",
+    "src/Administration/Resources/app/administration/src/app/component/utils/sw-kiosk-confirm-modal/index.js"
+  ]
+}

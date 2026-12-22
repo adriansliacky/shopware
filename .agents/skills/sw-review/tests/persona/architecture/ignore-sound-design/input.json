@@ -1,0 +1,23 @@
+{
+  "persona": "architecture",
+  "tier": "balanced",
+  "pr": {
+    "number": null,
+    "head_sha": "synthetic-arch-ignore-sound-design",
+    "title": "feat(administration): let an admin archive an audit export",
+    "body": "Adds an archive action next to delete. It reuses the ACL and the API service pattern of the existing audit export routes.",
+    "labels": [],
+    "author": "synthetic",
+    "author_association": "MEMBER",
+    "base_ref_name": "trunk",
+    "head_ref_name": "synthetic/arch-ignore-sound-design",
+    "additions": 17,
+    "deletions": 0,
+    "changed_files": 2
+  },
+  "diff_path": "diff.patch",
+  "files": [
+    "src/Core/Framework/Api/Controller/AuditExportController.php",
+    "src/Administration/Resources/app/administration/src/core/service/api/audit-export.api.service.ts"
+  ]
+}

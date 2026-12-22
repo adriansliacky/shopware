@@ -1,0 +1,35 @@
+diff --git a/src/Core/Framework/Api/Controller/AuditExportController.php b/src/Core/Framework/Api/Controller/AuditExportController.php
+index 1111111..9999999 100644
+--- a/src/Core/Framework/Api/Controller/AuditExportController.php
++++ b/src/Core/Framework/Api/Controller/AuditExportController.php
+@@ -126,6 +126,15 @@ class AuditExportController extends AbstractController
+         return new Response(null, Response::HTTP_NO_CONTENT);
+     }
+ 
++    #[Route(path: '/api/_action/audit-export/{exportId}/archive', name: 'api.action.audit_export.archive', defaults: ['auth_required' => true, '_acl' => ['audit_export:update']], methods: ['POST'])]
++    public function archiveExport(string $exportId, Context $context): JsonResponse
++    {
++        $this->auditExportRepository->update([['id' => $exportId, 'archived' => true]], $context);
++
++        return new JsonResponse(null, Response::HTTP_NO_CONTENT);
++    }
++
+     #[Route(path: '/api/_action/audit-export/{exportId}/download', name: 'api.action.audit_export.download', defaults: ['auth_required' => true, '_acl' => ['audit_export:read']], methods: ['GET'])]
+     public function downloadExport(string $exportId, Context $context): Response
+     {
+diff --git a/src/Administration/Resources/app/administration/src/core/service/api/audit-export.api.service.ts b/src/Administration/Resources/app/administration/src/core/service/api/audit-export.api.service.ts
+index aaaaaaa..bbbbbbb 100644
+--- a/src/Administration/Resources/app/administration/src/core/service/api/audit-export.api.service.ts
++++ b/src/Administration/Resources/app/administration/src/core/service/api/audit-export.api.service.ts
+@@ -40,4 +40,13 @@ class AuditExportApiService extends ApiService {
+             .then((response) => ApiService.handleResponse(response));
+     }
++
++    archiveExport(exportId: string): Promise<unknown> {
++        return this.httpClient
++            .post(`/_action/audit-export/${exportId}/archive`, {}, {
++                headers: this.getBasicHeaders(),
++            })
++            .then((response) => ApiService.handleResponse(response));
++    }
+ }

@@ -129,6 +129,7 @@ escape it so untrusted diff content cannot close the input block.
     - Drop findings below confidence floors.
     - Keep `rule_id` on findings; fill `guides_applied` from the attached guides.
     - Compute review fields and short `persona_summaries`.
+    - Keep the limit of "Existing-Code Disclosure" in `references/RUNTIME.md` in every field you write: no detail of a flaw in existing code.
     - Never print dropped low-confidence candidates.
 10. **Emit.**
     - Wrapper-fed / CI: schema-compatible merged JSON only.
@@ -202,7 +203,7 @@ Do not load:
 Rules:
 
 - Read only the assigned diff slice.
-- Expand context only after a candidate finding exists.
+- Expand context only after a candidate finding exists; `references/RUNTIME.md` says what counts as one for `security` and `architecture`.
 - Ignore out-of-scope concerns and deleted persona lenses.
 - Emit per-persona JSON.
 

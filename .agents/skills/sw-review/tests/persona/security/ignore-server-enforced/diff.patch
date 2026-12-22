@@ -1,0 +1,23 @@
+diff --git a/src/Administration/Resources/app/administration/src/module/sw-audit-export/page/sw-audit-export-detail/sw-audit-export-detail.html.twig b/src/Administration/Resources/app/administration/src/module/sw-audit-export/page/sw-audit-export-detail/sw-audit-export-detail.html.twig
+index 6666666..7777777 100644
+--- a/src/Administration/Resources/app/administration/src/module/sw-audit-export/page/sw-audit-export-detail/sw-audit-export-detail.html.twig
++++ b/src/Administration/Resources/app/administration/src/module/sw-audit-export/page/sw-audit-export-detail/sw-audit-export-detail.html.twig
+@@ -12,6 +12,7 @@
+     <mt-button
++        v-if="acl.can('audit_export.deleter')"
+         variant="critical"
+         @click="onDeleteExport"
+     >
+diff --git a/src/Core/Framework/Api/Controller/AuditExportController.php b/src/Core/Framework/Api/Controller/AuditExportController.php
+index 1111111..8888888 100644
+--- a/src/Core/Framework/Api/Controller/AuditExportController.php
++++ b/src/Core/Framework/Api/Controller/AuditExportController.php
+@@ -120,8 +120,9 @@ class AuditExportController extends AbstractController
+     #[Route(path: '/api/_action/audit-export/{exportId}', name: 'api.action.audit_export.delete', defaults: ['auth_required' => true, '_acl' => ['audit_export:delete']], methods: ['DELETE'])]
+     public function deleteExport(string $exportId, Context $context): Response
+     {
++        // The Administration hides the delete button for users without this privilege, the route enforces it.
+         $this->auditExportRepository->delete([['id' => $exportId]], $context);
+ 
+         return new Response(null, Response::HTTP_NO_CONTENT);
+     }

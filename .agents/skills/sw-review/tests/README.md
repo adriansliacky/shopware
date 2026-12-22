@@ -15,7 +15,7 @@ tests/
 ├── _lib.ts     # shared grader helpers (mounted into every workspace)
 ├── _lib.test.ts  # unit tests of _lib.ts, runs every grader once
 ├── guide/<guide>/<case>/{input.json, diff.patch, grader.ts}
-└── persona/<persona>/{catch,ignore}/{input.json, diff.patch, grader.ts}
+└── persona/<persona>/<case>/{input.json, diff.patch, grader.ts}
 ```
 
 ## Prerequisites

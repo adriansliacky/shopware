@@ -111,3 +111,8 @@ The per-persona and merged JSON shapes are defined in **references/SCHEMA.md**.
 Review-level risk (`low`/`medium`/`high`/`critical`) is never a finding
 severity. The concrete output form (Markdown, merged JSON, or PR review
 comments) is defined by the mode-specific file that loaded this policy.
+
+A finding on a security-relevant flaw in existing code follows "Existing-Code
+Disclosure" in **references/RUNTIME.md**: the review is public, so nothing you
+write from it (`summary`, `persona_summaries`, the review body, a comment) adds a
+file, symbol, mechanism or exploit path of that flaw, even when the PR names it.
